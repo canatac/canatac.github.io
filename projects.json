@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-14T10:06:53.103914+00:00",
+  "generatedAt": "2026-08-14T10:20:37.490235+00:00",
   "projects": [
     {
       "defaultBranchRef": {
@@ -9,9 +9,10 @@
       "forkCount": 0,
       "homepageUrl": "",
       "nameWithOwner": "canatac/reimagined-guide",
-      "pushedAt": "2026-08-14T10:03:08Z",
+      "pushedAt": "2026-08-14T10:17:57Z",
       "stargazerCount": 0,
-      "url": "https://github.com/canatac/reimagined-guide"
+      "url": "https://github.com/canatac/reimagined-guide",
+      "visibility": "PUBLIC"
     },
     {
       "defaultBranchRef": {
@@ -21,9 +22,10 @@
       "forkCount": 0,
       "homepageUrl": "",
       "nameWithOwner": "canatac/misfits-web",
-      "pushedAt": "2026-08-14T10:03:06Z",
+      "pushedAt": "2026-08-14T10:17:48Z",
       "stargazerCount": 0,
-      "url": "https://github.com/canatac/misfits-web"
+      "url": "https://github.com/canatac/misfits-web",
+      "visibility": "PUBLIC"
     },
     {
       "defaultBranchRef": {
@@ -35,7 +37,8 @@
       "nameWithOwner": "canatac/studious-octo-rotary-phone",
       "pushedAt": "2026-08-14T08:41:16Z",
       "stargazerCount": 0,
-      "url": "https://github.com/canatac/studious-octo-rotary-phone"
+      "url": "https://github.com/canatac/studious-octo-rotary-phone",
+      "visibility": "PUBLIC"
     }
   ]
 }

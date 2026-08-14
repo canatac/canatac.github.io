@@ -3,62 +3,184 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>canatac · misfits.ai projects</title>
-  <meta name="description" content="Présentation des projets misfits.ai" />
+  <title>misfits.ai — Infrastructure mail souveraine et open engineering</title>
+  <meta name="description" content="misfits.ai conçoit une stack mail moderne: backend Rust SMTP/IMAP/API, frontend Next.js et service DKIM. Code public, architecture maîtrisée, sécurité by design." />
+  <meta property="og:title" content="misfits.ai — Infrastructure mail souveraine" />
+  <meta property="og:description" content="Stack mail open-source orientée fiabilité, observabilité et sécurité." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b1020" />
   <style>
-    :root{--bg:#0a0f1f;--bg2:#121a33;--tx:#e8eefc;--mut:#9bb0d9;--acc:#6aa8ff;--ok:#2dd4a5}
-    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 500px at 20% -10%,#1e2f66,transparent),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--tx)}
-    .wrap{max-width:1100px;margin:auto;padding:42px 20px}
-    h1{margin:0 0 8px;font-size:clamp(28px,4vw,46px)} .sub{margin:0 0 20px;color:var(--mut)}
-    .banner{padding:12px 14px;border:1px solid #2b437f;background:#0f1b3b;border-radius:12px;color:#c8d8ff;margin:0 0 22px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-    .card{background:#121d3d;border:1px solid #274486;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:9px}
-    .name{margin:0;font-size:20px} .desc{color:var(--mut);min-height:44px}
-    .meta{display:flex;flex-wrap:wrap;gap:10px;color:#bfd1ff;font-size:13px}
-    .btns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
-    a.btn{display:inline-block;padding:9px 12px;border-radius:10px;background:#2454b3;color:#fff;text-decoration:none;border:1px solid #4570c5}
-    a.btn.secondary{background:transparent;color:#c2d3ff}
-    .section{margin-top:28px;padding:16px;border:1px solid #263b74;border-radius:12px;background:#0f1834}
-    ul{margin:8px 0 0 18px;color:#c3d4ff}
-    footer{margin-top:26px;color:var(--mut);font-size:13px}
+    :root{
+      --bg:#070b16;--bg2:#0f1730;--card:#121d3d;--line:#263f7f;
+      --text:#eaf0ff;--muted:#9eb1db;--acc:#6ea8ff;--ok:#2fd4a4;--warn:#ffd166;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 5% -10%, #243f8f66, transparent),
+        radial-gradient(900px 500px at 95% 0%, #1c8aa144, transparent),
+        linear-gradient(180deg,var(--bg),var(--bg2));
+      line-height:1.55;
+    }
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(7,11,22,.72);backdrop-filter:blur(8px);border-bottom:1px solid #1f2f5f}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+    .brand{font-weight:700;letter-spacing:.2px}
+    .links{display:flex;gap:14px;flex-wrap:wrap}
+    .links a{color:#c5d4ff;text-decoration:none;font-size:14px}
+    .links a:hover{color:#fff}
+
+    .hero{padding:64px 0 34px}
+    .kicker{display:inline-block;padding:6px 10px;border:1px solid #2d4d98;border-radius:999px;background:#10214a;color:#c5d9ff;font-size:12px}
+    h1{font-size:clamp(32px,5vw,56px);line-height:1.08;margin:16px 0 14px;max-width:920px}
+    .lead{font-size:clamp(16px,2vw,21px);color:#c4d4fb;max-width:880px;margin:0 0 24px}
+    .cta{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:11px 15px;border-radius:10px;border:1px solid #3f67bf;background:#2351b0;color:#fff;text-decoration:none;font-weight:600}
+    .btn.secondary{background:transparent;color:#cbdbff}
+
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:26px 0 0}
+    .stat{background:#101a36;border:1px solid #233c77;border-radius:12px;padding:12px}
+    .stat strong{display:block;font-size:24px}
+    .stat span{font-size:13px;color:var(--muted)}
+
+    section{padding:36px 0}
+    .section-title{font-size:30px;margin:0 0 6px}
+    .section-sub{color:var(--muted);margin:0 0 18px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+    .card h3{margin:0 0 2px}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#bfd1ff}
+    .muted{color:var(--muted)}
+
+    .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+    .pillar{background:#0f1a37;border:1px solid #274987;border-radius:12px;padding:14px}
+    .pillar h4{margin:0 0 6px}
+
+    .timeline{display:grid;gap:10px}
+    .step{display:grid;grid-template-columns:110px 1fr;gap:12px;background:#0e1832;border:1px solid #264582;border-radius:12px;padding:12px}
+    .step .when{font-weight:700;color:#9ec2ff}
+
+    footer{border-top:1px solid #1f315f;padding:22px 0 34px;color:#8ea5d8;font-size:13px}
+    code{background:#0c1630;border:1px solid #223e7a;padding:1px 6px;border-radius:6px;color:#d2e2ff}
+
+    @media (max-width:700px){ .step{grid-template-columns:1fr} }
   </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>canatac · misfits.ai</h1>
-  <p class="sub">Vitrine racine GitHub Pages des projets en cours (sans modifier les dépôts applicatifs).</p>
-  <p class="banner"><strong>Statut:</strong> site publié depuis <code>canatac.github.io</code> (racine).</p>
-
-  <div id="cards" class="grid"></div>
-
-  <div class="section">
-    <strong>Architecture (vue rapide)</strong>
-    <ul>
-      <li><strong>reimagined-guide</strong>: backend Rust (SMTP/IMAP/API)</li>
-      <li><strong>misfits-web</strong>: frontend Next.js / proxy</li>
-      <li><strong>studious-octo-rotary-phone</strong>: service DKIM</li>
-    </ul>
+  <div class="topbar">
+    <div class="wrap nav">
+      <div class="brand">misfits.ai</div>
+      <nav class="links">
+        <a href="#projets">Projets</a>
+        <a href="#positionnement">Positionnement</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://github.com/canatac" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </div>
   </div>
 
-  <footer id="stamp"></footer>
-</div>
-<script>
-fetch('projects.json').then(r=>r.json()).then(data=>{
-  const cards=document.getElementById('cards');
-  for(const p of data.projects){
-    const updated=new Date(p.pushedAt).toLocaleDateString('fr-FR');
-    const branch=p.defaultBranchRef?.name || 'main';
-    const el=document.createElement('article');
-    el.className='card';
-    el.innerHTML=`
-      <h2 class="name">${p.nameWithOwner}</h2>
-      <p class="desc">${p.description || 'Description à compléter.'}</p>
-      <div class="meta"><span>⭐ ${p.stargazerCount}</span><span>🍴 ${p.forkCount}</span><span>🌿 ${branch}</span><span>🕒 ${updated}</span></div>
-      <div class="btns"><a class="btn" href="${p.url}" target="_blank" rel="noreferrer">Dépôt</a><a class="btn secondary" href="${p.url}/issues" target="_blank" rel="noreferrer">Issues</a></div>`;
-    cards.appendChild(el);
-  }
-  document.getElementById('stamp').textContent='Dernière génération: '+new Date(data.generatedAt).toLocaleString('fr-FR',{timeZone:'UTC'})+' UTC';
-});
-</script>
+  <header class="hero wrap">
+    <span class="kicker">Open engineering • Privacy-first mail stack</span>
+    <h1>Nous construisons une infrastructure mail moderne, souveraine et observable de bout en bout.</h1>
+    <p class="lead">misfits.ai combine un backend Rust SMTP/IMAP/API, une interface Next.js orientée productivité et un service DKIM dédié. Objectif: performance, fiabilité opérationnelle et sécurité by design.</p>
+    <div class="cta">
+      <a class="btn" href="#projets">Voir les projets</a>
+      <a class="btn secondary" href="https://github.com/canatac/reimagined-guide" target="_blank" rel="noreferrer">Explorer le backend</a>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <main class="wrap">
+    <section id="projets">
+      <h2 class="section-title">Les 3 briques cœur de la plateforme</h2>
+      <p class="section-sub">Chaque dépôt couvre un périmètre clair pour accélérer l’itération sans mélanger les responsabilités.</p>
+      <div id="cards" class="grid"></div>
+    </section>
+
+    <section id="positionnement">
+      <h2 class="section-title">Positionnement produit</h2>
+      <p class="section-sub">Pensé pour des équipes qui veulent maîtriser leur infrastructure mail, sans boîte noire.</p>
+      <div class="pillars">
+        <article class="pillar">
+          <h4>1) Contrôle & souveraineté</h4>
+          <p class="muted">Architecture transparente, composants maîtrisés, déploiement sous votre gouvernance infra.</p>
+        </article>
+        <article class="pillar">
+          <h4>2) Performance pragmatique</h4>
+          <p class="muted">Rust côté serveur pour la robustesse des flux, frontend moderne pour une UX réactive.</p>
+        </article>
+        <article class="pillar">
+          <h4>3) Sécurité opérationnelle</h4>
+          <p class="muted">Chaîne SPF/DKIM/DMARC, monitoring, et séparation claire entre opérations admin et usage quotidien.</p>
+        </article>
+        <article class="pillar">
+          <h4>4) Exécution GitOps</h4>
+          <p class="muted">Évolution incrémentale, traçable, avec validation CI/CD et rollback simple.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <h2 class="section-title">Roadmap d’exécution</h2>
+      <p class="section-sub">Livraison par lots pour réduire le risque et garder un niveau de qualité constant.</p>
+      <div class="timeline">
+        <article class="step"><div class="when">Sprint 0</div><div><strong>Stabilisation & fondations</strong><br><span class="muted">Cadre GitOps, garde-fous CI, observabilité et hygiène sécurité.</span></div></article>
+        <article class="step"><div class="when">Sprint 1</div><div><strong>Convergence API/Frontend</strong><br><span class="muted">Contrats d’API plus explicites, réduction de la dette UX, parcours critiques fiabilisés.</span></div></article>
+        <article class="step"><div class="when">Sprint 2</div><div><strong>Scale opérationnelle</strong><br><span class="muted">Monitoring avancé SMTP/IMAP, durcissement sécurité, instrumentation produit orientée décisions.</span></div></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div id="stamp">Chargement des métadonnées…</div>
+      <div style="margin-top:6px">Source: <a href="https://github.com/canatac" style="color:#b9ccff" target="_blank" rel="noreferrer">github.com/canatac</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const fmt = (d)=> new Date(d).toLocaleDateString('fr-FR');
+    fetch('projects.json').then(r=>r.json()).then(data=>{
+      const cards = document.getElementById('cards');
+      let totalStars=0,totalForks=0;
+      for(const p of data.projects){
+        totalStars += p.stargazerCount || 0;
+        totalForks += p.forkCount || 0;
+        const el=document.createElement('article');
+        el.className='card';
+        el.innerHTML=`
+          <h3>${p.nameWithOwner}</h3>
+          <p class="muted">${p.description || 'Description à enrichir.'}</p>
+          <div class="meta">
+            <span>⭐ ${p.stargazerCount}</span>
+            <span>🍴 ${p.forkCount}</span>
+            <span>🌿 ${p.defaultBranchRef?.name || 'main'}</span>
+            <span>🕒 maj ${fmt(p.pushedAt)}</span>
+            <span>🔓 ${p.visibility || 'PUBLIC'}</span>
+          </div>
+          <div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn" href="${p.url}" target="_blank" rel="noreferrer">Dépôt</a>
+            <a class="btn secondary" href="${p.url}/issues" target="_blank" rel="noreferrer">Issues</a>
+          </div>`;
+        cards.appendChild(el);
+      }
+
+      document.getElementById('stats').innerHTML = `
+        <div class="stat"><strong>${data.projects.length}</strong><span>Dépôts structurants</span></div>
+        <div class="stat"><strong>${totalStars}</strong><span>Stars cumulées</span></div>
+        <div class="stat"><strong>${totalForks}</strong><span>Forks cumulés</span></div>
+        <div class="stat"><strong>${new Date(data.generatedAt).toLocaleString('fr-FR',{timeZone:'UTC'})}</strong><span>Dernière synchro (UTC)</span></div>`;
+
+      document.getElementById('stamp').innerHTML =
+        `Dernière génération des données: <code>${new Date(data.generatedAt).toISOString()}</code>`;
+    }).catch(()=>{
+      document.getElementById('stamp').textContent='Impossible de charger projects.json';
+    });
+  </script>
 </body>
 </html>
