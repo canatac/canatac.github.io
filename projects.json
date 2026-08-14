@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-08-14T10:06:53.103914+00:00",
+  "projects": [
+    {
+      "defaultBranchRef": {
+        "name": "master"
+      },
+      "description": "Simple SMTP server in RUST",
+      "forkCount": 0,
+      "homepageUrl": "",
+      "nameWithOwner": "canatac/reimagined-guide",
+      "pushedAt": "2026-08-14T10:03:08Z",
+      "stargazerCount": 0,
+      "url": "https://github.com/canatac/reimagined-guide"
+    },
+    {
+      "defaultBranchRef": {
+        "name": "master"
+      },
+      "description": "misfits.ai Mail \u2014 Next.js frontend (IA-first email client)",
+      "forkCount": 0,
+      "homepageUrl": "",
+      "nameWithOwner": "canatac/misfits-web",
+      "pushedAt": "2026-08-14T10:03:06Z",
+      "stargazerCount": 0,
+      "url": "https://github.com/canatac/misfits-web"
+    },
+    {
+      "defaultBranchRef": {
+        "name": "master"
+      },
+      "description": "Simple DKIM signature service",
+      "forkCount": 0,
+      "homepageUrl": "",
+      "nameWithOwner": "canatac/studious-octo-rotary-phone",
+      "pushedAt": "2026-08-14T08:41:16Z",
+      "stargazerCount": 0,
+      "url": "https://github.com/canatac/studious-octo-rotary-phone"
+    }
+  ]
+}

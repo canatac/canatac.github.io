@@ -1,3 +1,6 @@
 # canatac.github.io
 
-My blog repo
+Landing page racine de présentation des projets misfits.ai.
+
+Publié sur:
+- https://canatac.github.io/
